@@ -1,0 +1,14 @@
+/* ═══════════════════════════════════════════════════════════════
+   COLOUR SCHEMES
+   Each line = one scheme.  To add your own: copy a line, rename it,
+   change the colours, then add its name to `themes` in js/config.js
+
+   --bg  page background      --tx  main text
+   --dim faded text           --ac  accent (underlines, dots, glow)
+   --on  text colour used on top of the accent (link hover)
+   ═══════════════════════════════════════════════════════════════ */
+:root,[data-theme="paper"]{--bg:#f1ece1;--tx:#231d14;--dim:#a39a87;--ac:#c4562a;--on:#fff}
+[data-theme="ink"]     {--bg:#0e0e0d;--tx:#ece8df;--dim:#6d6a63;--ac:#e8a66a;--on:#0e0e0d}
+[data-theme="mono"]    {--bg:#ffffff;--tx:#000000;--dim:#9a9a9a;--ac:#000000;--on:#fff}
+[data-theme="midnight"]{--bg:#0b1020;--tx:#e6ebff;--dim:#5f6a8f;--ac:#7c9cff;--on:#0b1020}
+[data-theme="moss"]    {--bg:#e9ede3;--tx:#1b2418;--dim:#8c9a85;--ac:#3f7d4e;--on:#fff}

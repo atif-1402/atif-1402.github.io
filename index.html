@@ -19,28 +19,63 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#18181a">
-  <link rel="stylesheet" href="./style.css">
+  <meta property="og:title" content="atif@anom">
+  <meta property="og:description" content="Student and self-taught developer building useful things.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#f1ece1" id="tc">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+
+  <!-- styles: colours → layout → motion -->
+  <link rel="stylesheet" href="css/themes.css?v=1">
+  <link rel="stylesheet" href="css/style.css?v=1">
+  <link rel="stylesheet" href="css/motion.css?v=1">
+
+  <!-- settings + first-visit colour (must load before the page paints, so no defer) -->
+  <script src="js/config.js?v=1"></script>
+
+  <!-- behaviour -->
+  <script defer src="js/theme.js?v=1"></script>
+  <script defer src="js/reveal.js?v=1"></script>
+  <script defer src="js/cursor.js?v=1"></script>
+  <script defer src="js/footer.js?v=1"></script>
 </head>
 <body>
-  <div id="boot"></div>
-  <div id="os">
-    <div id="desk">
-      <div id="bg"><div id="logo"></div></div>
-      <div id="icons"></div>
-      <div id="tag">ANOM OS v1.0<br>last update: oct 2026</div>
-    </div>
-    <div id="menu" class="raise"></div>
-    <div id="bar">
-      <button id="start" class="raise">Start</button>
-      <i class="sep"></i><div id="quick"></div><i class="sep"></i>
-      <div id="tasks"></div>
-      <div id="tray" class="sunk"><span class="net" title="online"><u></u><u></u><u></u></span><button id="gh" class="tl" title="github">gh --</button><span id="up">up 0m</span><div id="clk">--:--</div></div>
-    </div>
+<div class="glow" id="glow" aria-hidden="true"></div>
+<div class="cur" id="cur" aria-hidden="true"></div>
+<div id="tip" aria-hidden="true"></div>
+
+<div class="bar">
+  <b><i></i>atif-1402 <span>/ anom538</span></b>
+  <button class="sw" id="sw" aria-label="Change colour scheme"><u id="tn">paper</u><i></i></button>
+</div>
+
+<main>
+  <div id="prose">
+    <p><strong>Hi I am Atif</strong>, a student and self-taught developer building useful things. I started with Linux ricing and learn more in way, and I'm now diving deeper into low-level systems, hardware and software, while studying <strong>mathematics</strong>.</p>
+
+    <p>So far I've made
+      <a href="https://github.com/atif-1402?tab=repositories&q=theme" target="_blank" rel="noopener" data-tip="01 · omarchy themes ">omarchy-themes</a>,
+      <a href="https://github.com/atif-1402/minimal-waybar-themes" target="_blank" rel="noopener" data-tip="02 · custom waybar configs and scripts">waybar themes</a>,
+      <a href="https://anomshell.pages.dev/" target="_blank" rel="noopener" data-tip="03 · quickshell for omarchy · archived">anomshell</a>,
+      <a href="https://github.com/atif-1402/parse" target="_blank" rel="noopener" data-tip="04 · messy CLI output to colored, formatted text">parse</a>,
+      <a href="https://github.com/atif-1402/pocai" target="_blank" rel="noopener" data-tip="05 · minimal ai agent for your terminal · wip">pocai</a>,
+      <a href="https://github.com/atif-1402/dotfiles" target="_blank" rel="noopener" data-tip="06 · personal dotfiles">anom-dots</a> and 
+      <a href="https://github.com/atif-1402" target="_blank" rel="noopener" data-tip="you can check out on my github">more</a>.
+      My current stack is <strong>bash, html, css, C, golang and rust</strong></p>
+
+    <p>Say hello at <a href="mailto:atifameen1402@gmail.com">atifameen1402@gmail.com</a>, or find me on
+      <a href="https://github.com/atif-1402" target="_blank" rel="noopener">github</a>,
+      <a href="https://x.com/anom538" target="_blank" rel="noopener">x</a> and
+      <a href="https://discord.com/users/1432491302875828246" target="_blank" rel="noopener">discord</a>. If you like my work, buy me a 
+      <a href="https://ko-fi.com/anom538" target="_blank" rel="noopener">ko-fi</a>.</p>
   </div>
-  <div id="cur"><img src="assets/cur-arrow.png" alt=""><img src="assets/cur-hand.png" alt=""><img src="assets/cur-text.png" alt=""><img src="assets/cur-ew.png" alt=""><img src="assets/cur-ns.png" alt=""><img src="assets/cur-nwse.png" alt=""><img src="assets/cur-nesw.png" alt=""></div>
-  <script src="stats.js"></script>
-  <script src="games.js"></script>
-  <script src="os.js"></script>
+  <footer class="m fx">
+    <!-- <span>© <span id="yr"></span> atif-1402</span> -->
+    <!-- <span class="live" id="live"><i></i><a id="liveA" href="https://github.com/atif-1402" target="_blank" rel="noopener"></a></span> -->
+    <!-- <span>last update: dec 2026</span> -->
+  </footer>
+</main>
 </body>
 </html>

@@ -1,0 +1,19 @@
+/* ═══════════════════════════════════════════════════════════════
+   motion.css — every entrance animation and transition
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── entrances ── */
+@keyframes wi{to{opacity:1;top:0;transform:none;filter:none}}
+@keyframes fade{to{opacity:1}}
+.w{position:relative;top:.45em;opacity:0;filter:blur(8px);animation:wi 1.1s var(--ease) forwards;animation-delay:calc(.2s + var(--k)*.028s)}
+.fx{opacity:0;animation:fade 1.4s ease 2.4s forwards}
+
+/* ── colour change: a circle of the new colours grows from the button ── */
+::view-transition-group(cur),::view-transition-group(tip){animation:none}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:vt .95s var(--ease) both}
+@keyframes vt{from{clip-path:circle(0 at var(--vx,50%) var(--vy,0))}to{clip-path:circle(160vmax at var(--vx,50%) var(--vy,0))}}
+.vt *,.vt{transition:none!important}
+
+/* ── people who turn animations off get none ── */
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.w,.bar,.fx{opacity:1;top:0;transform:none;filter:none}p a::after{transform:none}}
