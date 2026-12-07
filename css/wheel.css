@@ -1,0 +1,34 @@
+/* ════════════════════════════════════════════════════════════════
+   wheel.css — the roller: every line of text sits on a turning drum
+   (the JS lives in js/wheel.js; these rules only apply when JS is on)
+   ════════════════════════════════════════════════════════════════ */
+
+html{scroll-snap-type:y proximity}              /* the scroll settles on a paragraph; delete this line for free scrolling */
+
+/* the real text stays in <main> for screen readers, search engines and no-JS visitors */
+.js main{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);padding:0;min-height:0;margin:0}
+
+#wheel{position:fixed;inset:0;overflow:hidden;z-index:1;
+  perspective:2600px;                            /* smaller = stronger 3D (and more lean on the letters) */
+  perspective-origin:50% 50%}
+#spacer{position:absolute;top:0;left:0;width:1px;z-index:-2}
+#spacer i{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start}
+
+.ln3d{position:absolute;left:0;right:0;top:50%;will-change:transform,opacity;visibility:hidden}
+.lc{max-width:56rem;margin:0 auto;padding:0 clamp(1.4rem,5vw,3rem)}
+.lp{white-space:nowrap;margin:0}
+.lp b{font-weight:400;color:var(--tx);transition:color .8s var(--ease)}
+.lp .w{display:inline-block}
+#wheel:has(a:hover) a:not(:hover){opacity:.35}   /* while hovering one link, the others step back */
+.still .w{animation:none;opacity:1;top:0;filter:none}
+.still a::after{animation:none;transform:scaleX(1)}
+
+/* section rail on the right */
+.rail{display:none}
+.js .rail{position:fixed;right:clamp(.9rem,2.4vw,1.8rem);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:.2rem;align-items:flex-end;z-index:20;opacity:0;animation:fade 1.2s ease 2.2s forwards}
+.rail button{all:unset;cursor:pointer;height:16px;display:flex;align-items:center;justify-content:flex-end;width:32px}
+.rail button i{display:block;height:1px;width:6px;background:var(--dim);border-radius:2px;transition:width .6s var(--ease),background-color .4s}
+.rail button:hover i{background:var(--tx)}
+.rail button[aria-current="true"] i{width:16px;background:var(--tx)}
+@media (max-width:560px){.js .rail{display:none}}
+@media (prefers-reduced-motion:reduce){.js .rail{opacity:1}}

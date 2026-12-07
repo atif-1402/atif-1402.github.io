@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="css/themes.css?v=1">
   <link rel="stylesheet" href="css/style.css?v=1">
   <link rel="stylesheet" href="css/motion.css?v=1">
+  <link rel="stylesheet" href="css/wheel.css?v=1">
 
   <!-- settings + first-visit colour (must load before the page paints, so no defer) -->
   <script src="js/config.js?v=1"></script>
@@ -38,6 +39,7 @@
   <!-- behaviour -->
   <script defer src="js/theme.js?v=1"></script>
   <script defer src="js/reveal.js?v=1"></script>
+  <script defer src="js/wheel.js?v=1"></script>
   <script defer src="js/cursor.js?v=1"></script>
   <script defer src="js/footer.js?v=1"></script>
 </head>
@@ -77,5 +79,15 @@
     <!-- <span>last update: dec 2026</span> -->
   </footer>
 </main>
+
+<!-- the roller is built from the text above by js/wheel.js -->
+<div id="wheel" aria-hidden="true"></div>
+<div id="spacer"></div>
+
+<nav class="rail" id="rail" aria-label="Sections">
+  <button aria-label="About" aria-current="true"><i></i></button>
+  <button aria-label="Work"><i></i></button>
+  <button aria-label="Contact"><i></i></button>
+</nav>
 </body>
 </html>

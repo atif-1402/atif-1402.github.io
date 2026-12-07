@@ -8,6 +8,8 @@ window.SITE = {
   showLastPush: true
 };
 
+document.documentElement.classList.add('js');
+
 (function () {
   var t = null;
   try { if (SITE.rememberChoice) t = localStorage.getItem('theme'); } catch (e) {}
