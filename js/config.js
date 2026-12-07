@@ -1,5 +1,5 @@
 window.SITE = {
-  defaultTheme: 'moss',
+  defaultTheme: 'midnight',
   rememberChoice: true,
 
   themes: ['paper', 'ink', 'mono', 'midnight', 'moss'],
