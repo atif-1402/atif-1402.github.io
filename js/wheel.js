@@ -93,10 +93,14 @@ const WHEEL = {
     S = scrollY + S0;
   };
 
-  /* 3 ── turn the drum */
-  let active = -1;
+  /* 3 ── turn the drum (the loop sleeps once the drum has stopped, and wakes on scroll) */
+  let active = -1, running = false;
+  const kick = () => { if (!running) { running = true; requestAnimationFrame(tick); } };
   const tick = () => {
-    S += ((scrollY + S0) - S) * (reduced ? 1 : WHEEL.ease);
+    const target = scrollY + S0;
+    S += (target - S) * (reduced ? 1 : WHEEL.ease);
+    const settled = Math.abs(target - S) < 0.05;
+    if (settled) S = target;
     for (let j = 0; j < lines.length; j++) {
       const th = (lines[j].s - S) / R, ath = Math.abs(th), el = els[j];
       const op = ath > 1.4 ? 0 : Math.max(0, 1 - Math.pow(ath / WHEEL.fade, 1.7));
@@ -108,19 +112,41 @@ const WHEEL = {
     let best = 0, bd = 1e9;
     mids.forEach((m, i) => { const d = Math.abs(m - S); if (d < bd) { bd = d; best = i; } });
     if (best !== active) { active = best; dots.forEach((b, i) => b.setAttribute('aria-current', i === best)); }
-    requestAnimationFrame(tick);
+    if (settled) running = false; else requestAnimationFrame(tick);
   };
+  addEventListener('scroll', kick, { passive: true });
 
   dots.forEach((b, i) => b.addEventListener('click', () => scrollTo({ top: mids[i] - S0, behavior: 'smooth' })));
 
-  // rebuild when the window size changes, keeping your place
-  let timer;
+  // rebuild when the window size changes, keeping your place.
+  // on phones the address bar sliding in/out fires "resize" while scrolling, so there only a width change counts
+  const coarse = matchMedia('(pointer:coarse)').matches;
+  let timer, lastW = innerWidth;
   addEventListener('resize', () => {
     clearTimeout(timer);
-    timer = setTimeout(() => { const f = range ? scrollY / range : 0; build(false); scrollTo(0, f * range); }, 200);
+    timer = setTimeout(() => {
+      if (coarse && innerWidth === lastW) return;
+      lastW = innerWidth;
+      const f = range ? scrollY / range : 0; build(false); scrollTo(0, f * range); kick();
+    }, 200);
   });
+
+  // keyboard: the real links live in the hidden <main>; when one gets focus, bring its twin on the wheel
+  // into view and ring it, so tabbing is visible
+  let ringed = null;
+  prose.addEventListener('focusin', e => {
+    const a = e.target.closest && e.target.closest('a');
+    if (!a) return;
+    const twin = wheel.querySelectorAll('a')[[...prose.querySelectorAll('a')].indexOf(a)];
+    if (!twin) return;
+    if (ringed) ringed.classList.remove('kf');
+    ringed = twin; twin.classList.add('kf');
+    const j = els.findIndex(el => el.contains(twin));
+    if (j >= 0) scrollTo({ top: lines[j].s - S0 });
+  });
+  prose.addEventListener('focusout', () => { if (ringed) { ringed.classList.remove('kf'); ringed = null; } });
 
   // wait for the fonts (max 1.2 s) so the lines break exactly where they will be shown
   const fontsReady = Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1200))]);
-  fontsReady.then(() => { build(true); tick(); });
+  fontsReady.then(() => { build(true); kick(); });
 })();

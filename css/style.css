@@ -74,7 +74,16 @@ html.cur-on,html.cur-on *{cursor:none!important}
 #tip.on{opacity:1}
 
 /* ── touch devices get no custom cursor / glow ── */
-@media (hover:none),(pointer:coarse){.glow,#tip,.cur{display:none}}
+@media (hover:none),(pointer:coarse){.glow,.cur{display:none}}
+
+/* …but touch screens still get the project description: a small pill at the bottom after the first tap */
+@media (hover:none),(pointer:coarse){
+  #tip{left:50%;top:auto;bottom:calc(1.4rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+    white-space:normal;text-align:center;max-width:calc(100vw - 2.4rem);border-radius:1rem}
+}
+
+/* visually hidden, still read by screen readers and search engines */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ── hide scrollbar completely ── */
 ::-webkit-scrollbar{display:none}

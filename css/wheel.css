@@ -20,6 +20,8 @@ html{scroll-snap-type:y proximity}              /* the scroll settles on a parag
 .lp b{font-weight:400;color:var(--tx);transition:color .8s var(--ease)}
 .lp .w{display:inline-block}
 #wheel:has(a:hover) a:not(:hover){opacity:.35}   /* while hovering one link, the others step back */
+/* keyboard focus ring on the wheel's copy of a link */
+#wheel a.kf{outline:2px solid var(--ac);outline-offset:4px;border-radius:2px}
 .still .w{animation:none;opacity:1;top:0;filter:none}
 .still a::after{animation:none;transform:scaleX(1)}
 

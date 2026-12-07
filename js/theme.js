@@ -7,26 +7,27 @@
   const meta = document.getElementById('tc');           // <meta name="theme-color">
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const apply = name => {
+  // save = true only when the visitor actually picks a colour (so the default can still change later)
+  const apply = (name, save) => {
     root.dataset.theme = name;
     label.textContent = name;
     meta.content = getComputedStyle(root).getPropertyValue('--bg').trim();
-    try { localStorage.setItem('theme', name); } catch (e) {}
+    if (save) { try { localStorage.setItem('theme', name); } catch (e) {} }
   };
 
   // switch scheme; the new colours grow as a circle from (x, y) where supported
   const change = (name, x, y) => {
     if (name === root.dataset.theme) return;
-    if (!document.startViewTransition || reduced) return apply(name);
+    if (!document.startViewTransition || reduced) return apply(name, true);
     root.style.setProperty('--vx', x + 'px');
     root.style.setProperty('--vy', y + 'px');
     root.classList.add('vt');
-    document.startViewTransition(() => apply(name)).finished.finally(() => root.classList.remove('vt'));
+    document.startViewTransition(() => apply(name, true)).finished.finally(() => root.classList.remove('vt'));
   };
 
   const next = (x, y) => change(themes[(themes.indexOf(root.dataset.theme) + 1) % themes.length], x, y);
 
-  apply(themes.includes(root.dataset.theme) ? root.dataset.theme : SITE.defaultTheme);
+  apply(themes.includes(root.dataset.theme) ? root.dataset.theme : SITE.defaultTheme, false);
 
   btn.addEventListener('click', () => {
     const r = btn.getBoundingClientRect();

@@ -2,10 +2,7 @@ window.SITE = {
   defaultTheme: 'midnight',
   rememberChoice: true,
 
-  themes: ['paper', 'ink', 'mono', 'midnight', 'moss'],
-
-  githubUser: 'atif-1402',
-  showLastPush: true
+  themes: ['paper', 'ink', 'mono', 'midnight', 'moss']
 };
 
 document.documentElement.classList.add('js');
